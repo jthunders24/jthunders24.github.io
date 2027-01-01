@@ -79,9 +79,23 @@ h1{font-size:clamp(38px,6.4vw,76px)}.top p{font-size:20px;margin:18px 0 28px;max
 <div class="jt"><img src="img/logo.webp" alt="JT logo: a purple J and a gold lightning bolt T" width="900" height="673"><svg viewBox="0 0 900 673" aria-hidden="true"><defs><linearGradient id="jg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7b61ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset=".75" stop-color="#ffb84d"/></linearGradient><path id="jp" pathLength="100" d="M904 -1L898 -5L879 -4L702 22L373 62L361 70L310 154L183 186L180 194L275 272L238 378L88 444L76 452L-4 663L-5 673L1 677L268 654L351 586L360 576L469 241L497 195L508 166L531 162L455 360L455 366L461 370L494 363L495 365L374 640L374 647L383 650L501 509L713 280L713 274L704 270L623 283L677 143L796 124L880 33L904 4Z"/></defs><g class="halo"><use href="#jp" stroke-width="26" opacity=".14"/><use href="#jp" stroke-width="14" opacity=".22"/></g><use class="base" href="#jp"/><use class="t t1" href="#jp"/><use class="t t2" href="#jp"/><use class="t t3" href="#jp"/><use class="t t4" href="#jp"/><use class="t t5" href="#jp"/><use class="t t6" href="#jp"/><use class="t t7" href="#jp"/><use class="t t8" href="#jp"/></svg></div>
 <div><h1>JThunders24</h1>
 <p>Good company, good games and way too many close calls. Lurkers, talkers and first-timers are all welcome.</p>
-<div class="go"><a class="btn" href="https://www.twitch.tv/jthunders24" rel="noopener">Watch on Twitch</a><a class="btn alt" href="#links">All my links</a></div></div>
+<div class="go"><a class="btn" href="https://www.twitch.tv/jthunders24" rel="noopener">Watch on Twitch</a><a class="btn alt" href="#links" id="heroAlt">All my links</a></div></div>
 </div>
 </header>
+
+<style>
+#live{background:var(--plum)}#live[hidden]{display:none}
+.livehead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.livehead h2{display:flex;align-items:center;gap:16px}.livehead .live-dot{width:14px;height:14px;background:#ff4d6d;box-shadow:0 0 14px #ff4d6d}
+.screen{padding:2px;border-radius:14px;background:linear-gradient(110deg,#ffb84d,#7b61ff);box-shadow:-6px 0 34px #ffb84d2e,6px 0 34px #7b61ff55}
+.screen iframe{display:block;width:100%;aspect-ratio:16/9;min-height:300px;border:0;border-radius:12px;background:#0d0916}
+#live p{margin-top:14px;color:var(--soft)}
+</style>
+<section class="band" id="live" hidden><div class="in">
+<div class="livehead"><h2><span class="live-dot"></span>I'm live right now</h2><a class="btn" href="https://www.twitch.tv/jthunders24" rel="noopener">Come chat on Twitch</a></div>
+<div class="screen"></div>
+<p>It starts muted. Use the speaker button in the player to hear me.</p>
+</div></section>
 
 <style>
 .now{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -89,6 +103,8 @@ h1{font-size:clamp(38px,6.4vw,76px)}.top p{font-size:20px;margin:18px 0 28px;max
 .now p{margin-top:14px;color:var(--soft)}
 .stat{display:flex;gap:36px;margin:24px 0 12px;font:700 italic clamp(40px,5.4vw,62px)/1 Chakra,sans-serif;color:var(--gold)}
 .stat small{display:block;font:400 16px/1.4 Barlow,sans-serif;color:var(--soft);margin-top:6px}
+.stat b{font:inherit;font-variant-numeric:tabular-nums}.stat.run{gap:28px;font-size:clamp(36px,4.6vw,54px)}.stat.run>div:first-child{min-width:4.7em}
+.asof.run{color:var(--gold);font-weight:600}
 .bar{height:14px;background:#33225a}.bar i{display:block;height:100%;width:64.3%;background:var(--gold)}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
 figure{margin:0}figure img{width:100%;aspect-ratio:16/9;object-fit:cover}figcaption{color:var(--soft);font-size:16px;padding-top:8px}
@@ -99,9 +115,9 @@ figure{margin:0}figure img{width:100%;aspect-ratio:16/9;object-fit:cover}figcapt
 <img src="img/bear.webp" alt="JT on stream looking up at a roaring polar bear on the Icarus loading screen" width="1280" height="720">
 <div><h2>100 hours of Icarus</h2>
 <p>One fresh character, a hundred hours, and a planet that would rather I left. Improvise, craft, adapt, rebuild, unlock, survive.</p>
-<div class="stat"><div>64.3<small>hours survived</small></div><div>24<small>deaths</small></div></div>
+<div class="stat"><div><b id="hrs">64.3</b><small>hours survived</small></div><div><b id="dth">24</b><small>deaths</small></div></div>
 <div class="bar" role="img" aria-label="64.3 of 100 hours done"><i></i></div>
-<p>As of December 30, 2026.</p></div>
+<p class="asof">As of December 30, 2026.</p></div>
 </div>
 <style>
 .song[hidden]{display:none}
@@ -209,13 +225,58 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6
 </style>
 <footer class="band"><div class="in">
 <div id="privacy"><h3>Privacy</h3>
-<p>This site has no accounts, forms, ads, cookies or visitor tracking of its own, and it doesn't ask for your information. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service. The music card loads my current song from ListenBrainz and its cover from Spotify or the Cover Art Archive. They may see your IP address when it does.</p>
+<p>This site has no accounts, forms, ads, cookies or visitor tracking of its own, and it doesn't ask for your information. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service. The music card loads my current song from ListenBrainz and its cover from Spotify or the Cover Art Archive. The hours counter reads a small public file on GitHub. Those services may see your IP address when that happens.</p>
+<p>While I'm live, and only then, the page also loads Twitch's video player. Twitch may set its own cookies and collect data under its privacy policy.</p>
 <p>Links take you to Twitch, Discord, YouTube, Ko-fi and Amazon, which have their own privacy policies. Last updated December 31, 2026.</p></div>
 <div><h3>The fine print</h3>
 <p>This is JT's personal site. It isn't affiliated with or endorsed by the makers of Icarus or any brand named here. Game images and names belong to their owners.</p>
 <p>Ko-fi tips are personal support. They aren't charitable donations and aren't tax-deductible.</p>
 <p>&copy; 2026 JThunders24</p></div>
 </div></footer>
+<script>
+{ // live Icarus hours and the Twitch window, from the small status file my stream timer updates; the numbers in the page stay if it can't be read
+  const REPO = 'jthunders24/stream-status', CHANNEL = 'jthunders24', STALE = 40 * 60000;
+  const $ = q => document.querySelector(q), stat = $('.stat'), asof = $('.asof'), live = $('#live'), screen = $('.screen'), heroAlt = $('#heroAlt');
+  let s = null;
+  const num = v => typeof v === 'number' && isFinite(v) && v >= 0;
+  const read = async () => {
+    for (const [url, opt] of [[`https://api.github.com/repos/${REPO}/contents/status.json`, {headers: {Accept: 'application/vnd.github.raw+json'}}], [`https://raw.githubusercontent.com/${REPO}/HEAD/status.json`, {}]])
+      try { const r = await fetch(url, {...opt, cache: 'no-store', referrerPolicy: 'no-referrer'}); if (r.ok) return await r.json(); } catch (e) {}
+  };
+  const draw = () => {
+    if (!s) return;
+    const now = Date.now(), lost = now - s.at > STALE, run = num(s.since) && s.since > 0 && !lost; // no check-in for 40 minutes: the PC went off, so stop counting
+    const sec = Math.floor(s.base + (s.since ? Math.max(0, (run ? now : s.at) - s.since) / 1000 : 0)), h = sec / 3600, goal = s.goal > 0 ? s.goal : 100;
+    const two = n => String(n).padStart(2, '0');
+    $('#hrs').textContent = run ? `${Math.floor(h)}:${two(Math.floor(sec / 60) % 60)}:${two(sec % 60)}` : (Math.floor(h * 10) / 10).toFixed(1);
+    $('#dth').textContent = s.deaths;
+    $('.bar i').style.width = Math.min(100, h / goal * 100) + '%';
+    $('.bar').setAttribute('aria-label', `${h.toFixed(1)} of ${goal} hours done`);
+    stat.classList.toggle('run', run); asof.classList.toggle('run', run);
+    asof.textContent = run ? "Counting live. I'm playing right now." : 'As of ' + new Date(s.at).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'}) + '.';
+    const on = s.live === true && !lost;
+    if (on === live.hidden) {
+      live.hidden = !on;
+      screen.replaceChildren();
+      if (on) {
+        const f = document.createElement('iframe');
+        f.title = 'JThunders24 live on Twitch'; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+        f.src = `https://player.twitch.tv/?channel=${CHANNEL}&parent=${location.hostname}&muted=true&autoplay=true`;
+        screen.append(f);
+      }
+      heroAlt.textContent = on ? "I'm live! Watch here" : 'All my links'; heroAlt.hash = on ? '#live' : '#links';
+      dispatchEvent(new Event('resize'));
+    }
+  };
+  const load = async () => {
+    if (document.hidden) return;
+    const n = await read();
+    if (n && num(n.base) && num(n.deaths) && num(n.at)) { s = n; draw(); }
+  };
+  load(); setInterval(load, 120000); setInterval(draw, 1000);
+  let last = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 60000) { last = Date.now(); load(); } });
+}
+</script>
 <script src="music-settings.js"></script>
 <script>
 { // shows the song JT is playing, from ListenBrainz; stays hidden if it isn't set up or the service is down
