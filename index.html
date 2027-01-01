@@ -13,7 +13,7 @@
 @font-face{font-family:Barlow;src:url(fonts/barlow-latin-600-normal.woff2);font-weight:600;font-display:swap}
 :root{--bg:#0d0916;--plum:#1d1233;--violet:#8b5cff;--gold:#ffc93c;--ink:#f6f2ff;--soft:#c3b8dc;--line:#3b2a61}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Chakra,Impact,sans-serif;font-style:italic;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:24px}
@@ -22,28 +22,61 @@ p{margin:0;max-width:66ch}a{color:var(--gold)}img{display:block;max-width:100%;h
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;font:700 18px Chakra,sans-serif;text-decoration:none;background:var(--gold);color:#1a1030;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .btn.alt{background:#4a2f8f;color:#fff}.btn:hover{filter:brightness(1.12)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}video{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}video{display:none}.jt,.jt *,.ring,.ring *,.ring::after{animation:none!important}}
 </style>
 </head>
 <body>
 
 <style>
+@property --tab-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+.glow-nav-container{position:sticky;top:12px;z-index:10;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 24px);height:64px;margin:12px auto -76px;padding:8px 12px;background:rgba(20,18,36,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.glow-tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;color:rgba(255,255,255,.88);font-size:16px;font-weight:600;text-decoration:none;border-radius:999px;background:rgba(35,32,56,.6);border:1px solid rgba(255,255,255,.12);transition:color .25s,background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.glow-tab:not(.active)::before{content:"";position:absolute;left:10px;width:4px;height:4px;border-radius:50%;background:rgba(255,184,77,.8);opacity:0;transition:opacity .2s}
+.glow-tab:not(.active):hover{color:#fff4d4;background:rgba(55,48,82,.75);border-color:rgba(255,184,77,.65);box-shadow:0 0 14px rgba(255,184,77,.3);transform:translateY(-1px)}
+.glow-tab:not(.active):hover::before{opacity:1}
+.glow-tab:first-child:hover::before{display:none}
+.glow-tab.active{color:#fff;background:#1a172b;border-color:#0000;box-shadow:0 0 16px rgba(123,97,255,.45),0 0 8px rgba(255,184,77,.3)}
+/* the mask cuts out the middle, so the spinning gradient is only a border */
+.glow-tab.active::after{content:"";position:absolute;inset:-1px;padding:2px;border-radius:999px;pointer-events:none;background:conic-gradient(from var(--tab-angle),#7b61ff 0%,#ffb84d 35%,#fff4d4 50%,#ffb84d 65%,#7b61ff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin-tab-flare 4s linear infinite}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#ffb84d;box-shadow:0 0 8px #ffb84d;animation:dot-pulse 1.8s ease-in-out infinite}
+@keyframes spin-tab-flare{to{--tab-angle:360deg}}
+@keyframes dot-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(1.25)}}
+@media(max-width:640px){html{scroll-padding-top:16px}.glow-nav-container{position:relative;top:0;flex-wrap:wrap;justify-content:center;gap:8px;width:auto;height:116px;margin:12px 12px -128px;border-radius:24px}.glow-tab{padding:0 15px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.live-dot,.glow-tab.active::after{animation:none}}
+</style>
+<nav class="glow-nav-container" aria-label="Primary navigation">
+<a href="#now" class="glow-tab active" aria-current="true"><span class="live-dot"></span>Now playing</a>
+<a href="#log" class="glow-tab">Stream log</a>
+<a href="#links" class="glow-tab">Links</a>
+<a href="#about" class="glow-tab">About</a>
+<a href="#setup" class="glow-tab">Setup</a>
+</nav>
+
+<style>
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#120b20 url(img/storm.jpg) center/cover;min-height:min(780px,94vh);display:flex;flex-direction:column}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0d091655 55%,var(--bg))}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px max(5vw,16px)}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{color:var(--gold)}
-.top{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center;padding:16px max(5vw,16px) 72px;max-width:1300px;width:100%;margin:auto}
-.top img{width:100%;max-width:560px;margin:auto;filter:drop-shadow(0 0 38px #7a45ff99)}
+.top{flex:1;margin-top:64px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center;padding:16px max(5vw,16px) 72px;max-width:1300px;width:100%;margin:auto}
+.jt{position:relative;width:100%;max-width:560px;margin:auto;animation:beat 2.2s ease-in-out infinite}
+.jt img{width:100%;filter:drop-shadow(0 0 34px #7a45ff88)}
+.jt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.halo{stroke:url(#jg);animation:glow2 2.2s ease-in-out infinite}.base{stroke:url(#jg);stroke-width:4;opacity:.55}
+/* each layer is shorter and brighter; the offsets make them all end at the same moving tip */
+.t{animation:run 4s linear infinite}
+.t1{stroke:#7b61ff;stroke-width:6;opacity:.55;stroke-dasharray:26 74;--o:26}.t2{stroke:#a98bff;stroke-width:6;stroke-dasharray:18 82;--o:18}
+.t3{stroke:#ffb84d;stroke-width:6;stroke-dasharray:11 89;--o:11}.t4{stroke:#fff4d4;stroke-width:7;stroke-dasharray:4 96;--o:4}
+.t5,.t6,.t7,.t8{stroke:#ffc766;stroke-dasharray:.1 99.9;--o:.1}.t5{stroke-width:52;opacity:.12}.t6{stroke-width:36;opacity:.2}.t7{stroke-width:22;opacity:.45}.t8{stroke:#fff;stroke-width:13}
+@keyframes run{from{stroke-dashoffset:calc(var(--o) * 1px)}to{stroke-dashoffset:calc((var(--o) - 100) * 1px)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.018)}30%{transform:scale(1.005)}45%{transform:scale(1.025)}}
+@keyframes glow2{0%,100%{opacity:.5}15%{opacity:.9}30%{opacity:.6}45%{opacity:1}}
 h1{font-size:clamp(38px,6.4vw,76px)}.top p{font-size:20px;margin:18px 0 28px;max-width:36ch}
 .go{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr);gap:20px;align-content:center;padding-bottom:48px}.top img{max-width:270px;margin:0}.top p{margin:12px 0 22px}}
+@media(max-width:640px){.top{margin-top:118px;grid-template-columns:minmax(0,1fr);gap:20px;align-content:center;padding-bottom:48px}.jt{max-width:270px;margin:0}.top p{margin:12px 0 22px}}
 </style>
 <header class="hero">
 <video autoplay muted loop playsinline poster="img/storm.jpg" aria-hidden="true"><source src="img/storm.mp4" type="video/mp4"></video>
-<nav aria-label="Main"><a href="#now">Now playing</a><a href="#log">Stream log</a><a href="#links">Links</a><a href="#about">About</a><a href="#setup">Setup</a></nav>
 <div class="top">
-<img src="img/logo.webp" alt="JT logo: a purple J and a gold lightning bolt T" width="900" height="673">
+<div class="jt"><img src="img/logo.webp" alt="JT logo: a purple J and a gold lightning bolt T" width="900" height="673"><svg viewBox="0 0 900 673" aria-hidden="true"><defs><linearGradient id="jg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7b61ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset=".75" stop-color="#ffb84d"/></linearGradient><path id="jp" pathLength="100" d="M904 -1L898 -5L879 -4L702 22L373 62L361 70L310 154L183 186L180 194L275 272L238 378L88 444L76 452L-4 663L-5 673L1 677L268 654L351 586L360 576L469 241L497 195L508 166L531 162L455 360L455 366L461 370L494 363L495 365L374 640L374 647L383 650L501 509L713 280L713 274L704 270L623 283L677 143L796 124L880 33L904 4Z"/></defs><g class="halo"><use href="#jp" stroke-width="26" opacity=".14"/><use href="#jp" stroke-width="14" opacity=".22"/></g><use class="base" href="#jp"/><use class="t t1" href="#jp"/><use class="t t2" href="#jp"/><use class="t t3" href="#jp"/><use class="t t4" href="#jp"/><use class="t t5" href="#jp"/><use class="t t6" href="#jp"/><use class="t t7" href="#jp"/><use class="t t8" href="#jp"/></svg></div>
 <div><h1>JThunders24</h1>
 <p>Good company, good games and way too many close calls. Lurkers, talkers and first-timers are all welcome.</p>
 <div class="go"><a class="btn" href="https://www.twitch.tv/jthunders24" rel="noopener">Watch on Twitch</a><a class="btn alt" href="#links">All my links</a></div></div>
@@ -70,6 +103,18 @@ figure{margin:0}figure img{width:100%;aspect-ratio:16/9;object-fit:cover}figcapt
 <div class="bar" role="img" aria-label="64.3 of 100 hours done"><i></i></div>
 <p>As of December 30, 2026.</p></div>
 </div>
+<style>
+.song[hidden]{display:none}
+.song{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:clamp(28px,4vw,44px);padding:14px 22px 14px 14px;border-radius:16px;text-decoration:none;color:var(--ink);border:1.5px solid #0000;background:linear-gradient(#1b1231,#1b1231) padding-box,linear-gradient(110deg,#ffb84d,#7b61ff) border-box;box-shadow:-4px 0 20px #ffb84d2e,4px 0 20px #7b61ff4d}
+.song img{width:84px;height:84px;object-fit:cover;border-radius:9px;background:#2b1b52}
+.song small{display:block;font-size:15px;color:var(--gold);font-weight:600}.song strong{display:block;font:700 22px/1.25 Chakra,sans-serif;overflow-wrap:anywhere}.song span{color:var(--soft)}
+.eq{display:flex;align-items:flex-end;gap:4px;height:32px}.eq i{width:5px;height:100%;border-radius:3px;background:linear-gradient(#ffc93c,#7b61ff);transform-origin:bottom;transform:scaleY(.25)}
+.song.on .eq i{animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.5s!important}.eq i:nth-child(3){animation-delay:-.25s!important}.eq i:nth-child(4){animation-delay:-.7s!important}
+@keyframes eq{to{transform:scaleY(1)}}
+@media(max-width:480px){.song{grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding-right:16px}.song img{width:64px;height:64px}.song strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.song .eq i{animation:none!important;transform:scaleY(.6)}}
+</style>
+<a class="song" id="song" hidden rel="noopener"><img alt="" width="84" height="84" referrerpolicy="no-referrer"><div><small></small><strong></strong><span></span></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></a>
 <div class="shots">
 <figure><img src="img/stairs.webp" alt="Night at the foot of a long wooden staircase built against a cliff" loading="lazy" width="1280" height="720"><figcaption>Hour 21. Stairs up a cliff, in the dark.</figcaption></figure>
 <figure><img src="img/home.webp" alt="Inside a wooden base with a campfire, workbenches and storage" loading="lazy" width="1280" height="720"><figcaption>Hour 38. Home, with a fire going.</figcaption></figure>
@@ -114,13 +159,25 @@ article time{color:var(--gold);font-weight:600}article h3{margin:6px 0 12px;font
 </div></section>
 
 <style>
-#about{background:#3a2275}
-.me{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.me img{width:100%;max-width:300px}.me .btn{margin:20px 0 6px}.me p{margin-top:14px;color:#ece5ff}
-@media(max-width:640px){.me{grid-template-columns:minmax(0,1fr)}.me img{max-width:200px}}
+#about{background:#1d1233}
+.me{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ring{position:relative;width:100%;max-width:330px;aspect-ratio:1;border-radius:50%;padding:22px;isolation:isolate;animation:pulse 2.2s ease-in-out infinite}
+.ring i{position:absolute;inset:0;border-radius:50%;background:#120b20;z-index:-1}
+.ring::before,.ring b{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px))}
+.ring::before{background:linear-gradient(115deg,#ffb84d,#7b61ff);opacity:.38}
+.ring b{background:conic-gradient(#0000 12%,#7b61ff 48%,#ffb84d 86%,#fff4d4 97%,#fff 99%,#0000 100%)}
+.ring u{position:absolute;inset:0;border-radius:50%}
+.ring u::after{content:"";position:absolute;left:50%;top:4px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff4d4,0 0 26px 10px #ffb84dbb}
+.ring b,.ring u{animation:chase 3s linear infinite}
+.ring::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-2;box-shadow:-9px -5px 38px #ffb84d,9px 5px 38px #7b61ff;opacity:.55;animation:glow 2.2s ease-in-out infinite}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #e9b85c}
+@keyframes chase{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}15%{transform:scale(1.03)}30%{transform:scale(1.008)}45%{transform:scale(1.04)}}
+@keyframes glow{0%,100%{opacity:.45}15%{opacity:.85}30%{opacity:.55}45%{opacity:1}}.me .btn{margin:20px 0 6px}.me p{margin-top:14px;color:#ece5ff}
+@media(max-width:640px){.me{grid-template-columns:minmax(0,1fr)}.ring{max-width:220px;padding:16px}}
 </style>
 <section class="band" id="about"><div class="in me">
-<img src="img/avatar.webp" alt="Cartoon portrait of JT with long dark hair and a beard, laughing" width="240" height="240">
+<div class="ring"><i></i><b></b><u></u><img src="img/avatar.webp" alt="Cartoon portrait of JT with long dark hair and a beard, laughing" width="240" height="240"></div>
 <div><h2>Hey, I'm JT</h2>
 <p>Gamer turned runner, turned back into a gamer. I stream to hang out and meet good people, so pull up a chair.</p>
 <p>I stream Tuesdays, Thursdays and Saturdays, with a surprise stream now and then. Times go up on Twitch first, so follow me there and you'll know when I'm live.</p>
@@ -152,11 +209,69 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6
 </style>
 <footer class="band"><div class="in">
 <div id="privacy"><h3>Privacy</h3>
-<p>This site has no accounts, forms, ads, cookies or visitor tracking of its own, and it doesn't ask for your information. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service.</p>
+<p>This site has no accounts, forms, ads, cookies or visitor tracking of its own, and it doesn't ask for your information. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service. The music card loads my current song from ListenBrainz and its cover from Spotify or the Cover Art Archive. They may see your IP address when it does.</p>
 <p>Links take you to Twitch, Discord, YouTube, Ko-fi and Amazon, which have their own privacy policies. Last updated December 31, 2026.</p></div>
 <div><h3>The fine print</h3>
 <p>This is JT's personal site. It isn't affiliated with or endorsed by the makers of Icarus or any brand named here. Game images and names belong to their owners.</p>
 <p>Ko-fi tips are personal support. They aren't charitable donations and aren't tax-deductible.</p>
 <p>&copy; 2026 JThunders24</p></div>
 </div></footer>
+<script src="music-settings.js"></script>
+<script>
+{ // shows the song JT is playing, from ListenBrainz; stays hidden if it isn't set up or the service is down
+  const {user} = window.JT_MUSIC || {}, card = document.getElementById('song'), API = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(user || '');
+  const [img, label, title, artist] = ['img', 'small', 'strong', 'span'].map(q => card.querySelector(q));
+  const get = async url => { const r = await fetch(url, {referrerPolicy: 'no-referrer'}); if (!r.ok) throw r.status; return r.json(); };
+  const same = (a, b) => a.track_name === b.track_name && a.artist_name === b.artist_name;
+  const spotify = m => { // the song's own Spotify link, if ListenBrainz has it
+    const a = m.additional_info || {}, urls = [a.spotify_id, a.origin_url, ...(m.mbid_mapping?.url_rels || []).map(u => u.url)];
+    return urls.find(u => /^https:\/\/open\.spotify\.com\/track\/\w+$/.test(u));
+  };
+  const findCover = async (m, link, recent) => {
+    if (link) try { const u = (await get('https://open.spotify.com/oembed?url=' + encodeURIComponent(link))).thumbnail_url; if (/^https:/.test(u)) return u; } catch (e) {}
+    const k = [m, ...recent.filter(r => same(r, m))].map(r => r.mbid_mapping).find(k => k?.caa_id && k.caa_release_mbid);
+    return k ? `https://coverartarchive.org/release/${encodeURIComponent(k.caa_release_mbid)}/${encodeURIComponent(k.caa_id)}-250.jpg` : 'img/icon.png';
+  };
+  let shown = '';
+  const load = async () => {
+    if (document.hidden) return;
+    try {
+      const now = (await get(API + '/playing-now')).payload.listens[0], live = !!now;
+      const recent = live && same(JSON.parse(shown || '{}'), now.track_metadata) ? [] : (await get(API + '/listens?count=25').catch(() => ({payload: {listens: []}}))).payload.listens.map(l => l.track_metadata);
+      const m = now ? now.track_metadata : recent[0];
+      if (!m) return;
+      label.textContent = live ? "JT's listening to" : 'Last played';
+      card.classList.toggle('on', live);
+      if (!same(JSON.parse(shown || '{}'), m)) {
+        const link = spotify(m), cover = await findCover(m, link, recent);
+        shown = JSON.stringify({track_name: m.track_name, artist_name: m.artist_name});
+        title.textContent = m.track_name; artist.textContent = m.artist_name; img.src = cover;
+        card.href = link || 'https://open.spotify.com/search/' + encodeURIComponent(m.track_name + ' ' + m.artist_name);
+      }
+      card.hidden = false;
+    } catch (e) { /* keep the last song, or stay hidden */ }
+  };
+  img.onerror = () => { if (!img.src.endsWith('icon.png')) img.src = 'img/icon.png'; };
+  if (user) { load(); setInterval(load, 30000); document.addEventListener('visibilitychange', load); }
+}
+</script>
+<script>
+{ // lights up the tab for the section you're looking at
+  const nav = document.querySelector('.glow-nav-container'), tabs = [...nav.children];
+  const secs = tabs.map(t => document.querySelector(t.hash));
+  let now = 0, queued = false;
+  const update = () => {
+    queued = false;
+    let k = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = tabs.length - 1;
+    if (k === now) return;
+    now = k;
+    tabs.forEach((t, i) => { t.classList.toggle('active', i === k); i === k ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'); });
+    nav.scrollTo({left: tabs[k].offsetLeft - (nav.clientWidth - tabs[k].offsetWidth) / 2, behavior: 'smooth'});
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, {passive: true});
+  addEventListener('resize', update); update();
+}
+</script>
 </body></html>
