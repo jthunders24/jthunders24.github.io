@@ -34,7 +34,7 @@ p{margin:0;max-width:66ch}a{color:var(--gold)}img{display:block;max-width:100%;h
 .glow-tab:not(.active)::before{content:"";position:absolute;left:10px;width:4px;height:4px;border-radius:50%;background:rgba(255,184,77,.8);opacity:0;transition:opacity .2s}
 .glow-tab:not(.active):hover{color:#fff4d4;background:rgba(55,48,82,.75);border-color:rgba(255,184,77,.65);box-shadow:0 0 14px rgba(255,184,77,.3);transform:translateY(-1px)}
 .glow-tab:not(.active):hover::before{opacity:1}
-.glow-tab:first-child:hover::before{display:none}
+.glow-tab:has(.live-dot):hover::before{display:none}
 .glow-tab.active{color:#fff;background:#1a172b;border-color:#0000;box-shadow:0 0 16px rgba(123,97,255,.45),0 0 8px rgba(255,184,77,.3)}
 /* the mask cuts out the middle, so the spinning gradient is only a border */
 .glow-tab.active::after{content:"";position:absolute;inset:-1px;padding:2px;border-radius:999px;pointer-events:none;background:conic-gradient(from var(--tab-angle),#7b61ff 0%,#ffb84d 35%,#fff4d4 50%,#ffb84d 65%,#7b61ff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin-tab-flare 4s linear infinite}
@@ -45,10 +45,10 @@ p{margin:0;max-width:66ch}a{color:var(--gold)}img{display:block;max-width:100%;h
 @media(prefers-reduced-motion:reduce){.live-dot,.glow-tab.active::after{animation:none}}
 </style>
 <nav class="glow-nav-container" aria-label="Primary navigation">
-<a href="#now" class="glow-tab active" aria-current="true"><span class="live-dot"></span>Now playing</a>
+<a href="#about" class="glow-tab active" aria-current="true">About</a>
+<a href="#now" class="glow-tab"><span class="live-dot"></span>Now playing</a>
 <a href="#log" class="glow-tab">Stream log</a>
 <a href="#links" class="glow-tab">Links</a>
-<a href="#about" class="glow-tab">About</a>
 <a href="#setup" class="glow-tab">Setup</a>
 </nav>
 
@@ -84,7 +84,7 @@ h1{font-size:clamp(38px,6.4vw,76px)}.top p{font-size:20px;margin:18px 0 28px;max
 </header>
 
 <style>
-#live{background:var(--plum)}#live[hidden]{display:none}
+#live[hidden]{display:none}
 .livehead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:22px}
 .livehead h2{display:flex;align-items:center;gap:16px}.livehead .live-dot{width:14px;height:14px;background:#ff4d6d;box-shadow:0 0 14px #ff4d6d}
 .screen{padding:2px;border-radius:14px;background:linear-gradient(110deg,#ffb84d,#7b61ff);box-shadow:-6px 0 34px #ffb84d2e,6px 0 34px #7b61ff55}
@@ -98,6 +98,33 @@ h1{font-size:clamp(38px,6.4vw,76px)}.top p{font-size:20px;margin:18px 0 28px;max
 </div></section>
 
 <style>
+#about{background:#1d1233}
+.me{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ring{position:relative;width:100%;max-width:330px;aspect-ratio:1;border-radius:50%;padding:22px;isolation:isolate;animation:pulse 2.2s ease-in-out infinite}
+.ring i{position:absolute;inset:0;border-radius:50%;background:#120b20;z-index:-1}
+.ring::before,.ring b{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px))}
+.ring::before{background:linear-gradient(115deg,#ffb84d,#7b61ff);opacity:.38}
+.ring b{background:conic-gradient(#0000 12%,#7b61ff 48%,#ffb84d 86%,#fff4d4 97%,#fff 99%,#0000 100%)}
+.ring u{position:absolute;inset:0;border-radius:50%}
+.ring u::after{content:"";position:absolute;left:50%;top:4px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff4d4,0 0 26px 10px #ffb84dbb}
+.ring b,.ring u{animation:chase 3s linear infinite}
+.ring::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-2;box-shadow:-9px -5px 38px #ffb84d,9px 5px 38px #7b61ff;opacity:.55;animation:glow 2.2s ease-in-out infinite}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #e9b85c}
+@keyframes chase{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}15%{transform:scale(1.03)}30%{transform:scale(1.008)}45%{transform:scale(1.04)}}
+@keyframes glow{0%,100%{opacity:.45}15%{opacity:.85}30%{opacity:.55}45%{opacity:1}}.me .btn{margin:20px 0 6px}.me p{margin-top:14px;color:#ece5ff}
+@media(max-width:640px){.me{grid-template-columns:minmax(0,1fr)}.ring{max-width:220px;padding:16px}}
+</style>
+<section class="band" id="about"><div class="in me">
+<div class="ring"><i></i><b></b><u></u><img src="img/avatar.webp" alt="Cartoon portrait of JT with long dark hair and a beard, laughing" width="240" height="240"></div>
+<div><h2>Hey, I'm JT</h2>
+<p>Gamer turned runner, turned back into a gamer. I stream to hang out and meet good people, so pull up a chair.</p>
+<p>I stream Tuesdays, Thursdays and Saturdays, with a surprise stream now and then. Times go up on Twitch first, so follow me there and you'll know when I'm live.</p>
+<a class="btn" href="https://www.twitch.tv/jthunders24/schedule" rel="noopener">See times on Twitch</a>
+<p>Chat rules are simple: have fun, no bigotry or rudeness toward anyone, and no selling or soliciting.</p></div>
+</div></section>
+
+<style>
 .now{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .now>img{width:100%;border:2px solid var(--line)}
 .now p{margin-top:14px;color:var(--soft)}
@@ -105,7 +132,14 @@ h1{font-size:clamp(38px,6.4vw,76px)}.top p{font-size:20px;margin:18px 0 28px;max
 .stat small{display:block;font:400 16px/1.4 Barlow,sans-serif;color:var(--soft);margin-top:6px}
 .stat b{font:inherit;font-variant-numeric:tabular-nums}.stat.run{gap:28px;font-size:clamp(36px,4.6vw,54px)}.stat.run>div:first-child{min-width:4.7em}
 .asof.run{color:var(--gold);font-weight:600}
-.bar{height:14px;background:#33225a}.bar i{display:block;height:100%;width:64.3%;background:var(--gold)}
+/* the faint strip is always the real total; the bright light keeps loading up to it */
+.bar{height:16px;border-radius:99px;background:#33225a}
+.bar i{display:block;position:relative;height:100%;width:64.3%;border-radius:99px;background:linear-gradient(90deg,#7b61ff73,#ffb84d80);box-shadow:-6px 0 22px #7b61ff66,6px 0 22px #ffb84d55}
+.bar i::before{content:"";position:absolute;inset:0 auto 0 0;width:100%;min-width:16px;border-radius:99px;background:linear-gradient(90deg,#7b61ff,#ffb84d 62%,#fff4d4 94%,#fff);animation:fill 3.6s cubic-bezier(.45,.05,.3,1) infinite}
+.bar i::after{content:"";position:absolute;top:50%;left:100%;width:12px;height:12px;margin:-6px 0 0 -14px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff4d4,0 0 26px 10px #ffb84dbb;animation:tip 3.6s cubic-bezier(.45,.05,.3,1) infinite}
+@keyframes fill{0%{width:0;opacity:0}6%{opacity:1}70%{width:100%;opacity:1}88%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+@keyframes tip{0%{left:14px;opacity:0}6%{opacity:1}70%{left:100%;opacity:1;transform:scale(1)}78%{transform:scale(1.45)}88%{left:100%;opacity:1;transform:scale(1)}100%{left:100%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.bar i::before,.bar i::after{animation:none}}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
 figure{margin:0}figure img{width:100%;aspect-ratio:16/9;object-fit:cover}figcaption{color:var(--soft);font-size:16px;padding-top:8px}
 @media(max-width:760px){.now,.shots{grid-template-columns:minmax(0,1fr)}}
@@ -175,33 +209,7 @@ article time{color:var(--gold);font-weight:600}article h3{margin:6px 0 12px;font
 </div></section>
 
 <style>
-#about{background:#1d1233}
-.me{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.ring{position:relative;width:100%;max-width:330px;aspect-ratio:1;border-radius:50%;padding:22px;isolation:isolate;animation:pulse 2.2s ease-in-out infinite}
-.ring i{position:absolute;inset:0;border-radius:50%;background:#120b20;z-index:-1}
-.ring::before,.ring b{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px))}
-.ring::before{background:linear-gradient(115deg,#ffb84d,#7b61ff);opacity:.38}
-.ring b{background:conic-gradient(#0000 12%,#7b61ff 48%,#ffb84d 86%,#fff4d4 97%,#fff 99%,#0000 100%)}
-.ring u{position:absolute;inset:0;border-radius:50%}
-.ring u::after{content:"";position:absolute;left:50%;top:4px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff4d4,0 0 26px 10px #ffb84dbb}
-.ring b,.ring u{animation:chase 3s linear infinite}
-.ring::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-2;box-shadow:-9px -5px 38px #ffb84d,9px 5px 38px #7b61ff;opacity:.55;animation:glow 2.2s ease-in-out infinite}
-.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #e9b85c}
-@keyframes chase{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{transform:scale(1)}15%{transform:scale(1.03)}30%{transform:scale(1.008)}45%{transform:scale(1.04)}}
-@keyframes glow{0%,100%{opacity:.45}15%{opacity:.85}30%{opacity:.55}45%{opacity:1}}.me .btn{margin:20px 0 6px}.me p{margin-top:14px;color:#ece5ff}
-@media(max-width:640px){.me{grid-template-columns:minmax(0,1fr)}.ring{max-width:220px;padding:16px}}
-</style>
-<section class="band" id="about"><div class="in me">
-<div class="ring"><i></i><b></b><u></u><img src="img/avatar.webp" alt="Cartoon portrait of JT with long dark hair and a beard, laughing" width="240" height="240"></div>
-<div><h2>Hey, I'm JT</h2>
-<p>Gamer turned runner, turned back into a gamer. I stream to hang out and meet good people, so pull up a chair.</p>
-<p>I stream Tuesdays, Thursdays and Saturdays, with a surprise stream now and then. Times go up on Twitch first, so follow me there and you'll know when I'm live.</p>
-<a class="btn" href="https://www.twitch.tv/jthunders24/schedule" rel="noopener">See times on Twitch</a>
-<p>Chat rules are simple: have fun, no bigotry or rudeness toward anyone, and no selling or soliciting.</p></div>
-</div></section>
-
-<style>
+#setup{background:var(--plum)}
 dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin:32px 0 0}
 dt{color:var(--gold);font-weight:600}dd{margin:4px 0 0;font-size:18px;line-height:1.45}
 @media(max-width:860px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){dl{grid-template-columns:minmax(0,1fr)}}
@@ -225,7 +233,7 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6
 </style>
 <footer class="band"><div class="in">
 <div id="privacy"><h3>Privacy</h3>
-<p>This site has no accounts, forms, ads, cookies or visitor tracking of its own, and it doesn't ask for your information. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service. The music card loads my current song from ListenBrainz and its cover from Spotify or the Cover Art Archive. The hours counter reads a small public file on GitHub. Those services may see your IP address when that happens.</p>
+<p>This site has no accounts, forms, ads, cookies or visitor tracking of its own, and it doesn't ask for your information. If you turn the thunder sound off, your browser remembers that choice on your device. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service. The music card loads my current song from ListenBrainz and its cover from Spotify or the Cover Art Archive. The hours counter reads a small public file on GitHub. Those services may see your IP address when that happens.</p>
 <p>While I'm live, and only then, the page also loads Twitch's video player. Twitch may set its own cookies and collect data under its privacy policy.</p>
 <p>Links take you to Twitch, Discord, YouTube, Ko-fi and Amazon, which have their own privacy policies. Last updated December 31, 2026.</p></div>
 <div><h3>The fine print</h3>
@@ -233,6 +241,113 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6
 <p>Ko-fi tips are personal support. They aren't charitable donations and aren't tax-deductible.</p>
 <p>&copy; 2026 JThunders24</p></div>
 </div></footer>
+<style>
+#bolts{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;mix-blend-mode:screen}
+.snd{position:fixed;right:16px;bottom:16px;z-index:21;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;cursor:pointer;color:#ffc93c;background:rgba(20,18,36,.8);border:1px solid rgba(255,184,77,.5)}
+.snd:hover{box-shadow:0 0 16px rgba(255,184,77,.45)}.snd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd .x{display:none}.snd.off{color:#b9aedb;border-color:rgba(255,255,255,.2)}.snd.off .x{display:inline}.snd.off .w{display:none}
+</style>
+<canvas id="bolts" aria-hidden="true"></canvas>
+<button class="snd" type="button" aria-label="Thunder sound" aria-pressed="true" title="Thunder sound: on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<script>
+{ // click anywhere: lightning runs from a random spot to the cursor, with thunder made right here in the browser (no sound files)
+  const cv = document.getElementById('bolts'), g = cv.getContext('2d'), btn = document.querySelector('.snd');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), rnd = (a, b) => a + Math.random() * (b - a);
+  let on = true; try { on = localStorage.getItem('jt-thunder') !== 'off'; } catch (e) {}
+  const show = () => { btn.classList.toggle('off', !on); btn.setAttribute('aria-pressed', on); btn.title = 'Thunder sound: ' + (on ? 'on' : 'off'); };
+  show();
+
+  /* ---- sound ---- */
+  let ac, out, claps = [], playing = 0;
+  const makeClap = () => { // a sharp crack, a few echoes of it, then a low rolling rumble
+    const sr = ac.sampleRate, n = Math.floor(sr * 2.8), buf = ac.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    const hits = [[0, 1]]; for (let t = rnd(.05, .09), v = .6; t < .8; t += rnd(.06, .2), v *= .72) hits.push([t, v]);
+    const swell = Array.from({length: 5}, () => [rnd(.15, 1.5), rnd(.15, .35), rnd(.4, .9)]);
+    let low = 0, low2 = 0, sub = 0, body = 0, mid = 0, peak = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, w = Math.random() * 2 - 1;
+      let crack = 0; for (const [h, v] of hits) if (t >= h) crack += v * Math.exp(-(t - h) * 26);
+      let roll = .35; for (const [c, k, v] of swell) roll += v * Math.exp(-(((t - c) / k) ** 2));
+      low += (w - low) * .025; low2 += (low - low2) * .035; sub += (low2 - sub) * .009; body += (w - body) * .06; mid += (w - mid) * .22; // sub is taken out: small speakers can't play it
+      const fade = Math.min(1, t / .004) * Math.exp(-t * 1.25) * Math.min(1, (2.8 - t) / .5);
+      d[i] = ((w * .3 + mid * .9 + body * 1.6) * crack + (low2 - sub) * 7 * roll + body * .55 * roll) * fade;
+      peak = Math.max(peak, Math.abs(d[i]));
+    }
+    for (let i = 0; i < n; i++) d[i] *= .9 / peak;
+    return buf;
+  };
+  const thunder = () => {
+    if (!on) return;
+    try {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        out = ac.createDynamicsCompressor(); const vol = ac.createGain(); vol.gain.value = .38; out.connect(vol).connect(ac.destination);
+      }
+      if (ac.state !== 'running') ac.resume();
+      if (claps.length < 4) claps.push(makeClap());
+      if (playing >= 4) return; // fast clicking doesn't pile up into noise
+      const src = ac.createBufferSource(); src.buffer = claps[Math.floor(Math.random() * claps.length)]; src.playbackRate.value = rnd(.82, 1.15);
+      src.connect(out); src.onended = () => playing--; playing++; src.start();
+    } catch (e) {}
+  };
+
+  /* ---- lightning ---- */
+  let bolts = [], raf = 0, W = 0, H = 0, lastGlow = 0;
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0); };
+  const jag = (a, b, off) => { // split the line again and again, pushing each middle point sideways
+    let p = [a, b];
+    for (; off > 2; off *= .54) {
+      const q = [p[0]];
+      for (let i = 1; i < p.length; i++) {
+        const [x1, y1] = p[i - 1], [x2, y2] = p[i], l = Math.hypot(x2 - x1, y2 - y1) || 1, o = rnd(-off, off);
+        q.push([(x1 + x2) / 2 - (y2 - y1) / l * o, (y1 + y2) / 2 + (x2 - x1) / l * o], p[i]);
+      }
+      p = q;
+    }
+    return p;
+  };
+  const strike = (x, y) => {
+    const far = Math.hypot(W, H) * .35; let a; for (let i = 0; i < 30; i++) { a = [rnd(0, W), rnd(0, H)]; if (Math.hypot(a[0] - x, a[1] - y) > far) break; }
+    const len = Math.hypot(a[0] - x, a[1] - y), main = jag(a, [x, y], len * .16), arms = [];
+    for (let i = 0, n = 3 + Math.floor(Math.random() * 4); i < n; i++) {
+      const at = Math.floor(rnd(.12, .85) * (main.length - 1)), [px, py] = main[at], dir = Math.atan2(y - py, x - px) + rnd(-1, 1), l = len * rnd(.1, .26);
+      arms.push({at: at / (main.length - 1), p: jag([px, py], [px + Math.cos(dir) * l, py + Math.sin(dir) * l], l * .18)});
+    }
+    const now = performance.now(), glow = now - lastGlow > 400; if (glow) lastGlow = now; // the soft light is limited so fast clicking never strobes
+    bolts.push({t: now, a, x, y, main, arms, glow, sparks: Array.from({length: 12}, () => [rnd(0, 6.283), rnd(30, 95)])});
+    if (bolts.length > 5) bolts.shift();
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  const line = (p, upto, wide, alpha) => {
+    const n = Math.max(2, Math.ceil(p.length * upto));
+    g.beginPath(); g.moveTo(...p[0]); for (let i = 1; i < n && i < p.length; i++) g.lineTo(...p[i]);
+    for (const [w, c, o] of [[22, '#7b61ff', .1], [11, '#8b6cff', .22], [5, '#ffc766', .5], [2, '#fffaf0', 1]]) { g.lineWidth = w * wide; g.strokeStyle = c; g.globalAlpha = o * alpha; g.stroke(); }
+  };
+  const light = (x, y, r, c, o) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c); q.addColorStop(1, c + '00'); g.globalAlpha = o; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  const GROW = 130, LIFE = 800;
+  const frame = now => {
+    g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = 'round';
+    bolts = bolts.filter(b => now - b.t < LIFE);
+    for (const b of bolts) {
+      const t = Math.max(0, now - b.t), up = Math.min(1, t / GROW), after = Math.max(0, (t - GROW) / (LIFE - GROW)), a = (1 - after) ** 2;
+      if (b.glow) { light(b.a[0], b.a[1], Math.max(W, H) * .42, '#7b61ff', .3 * a); if (up === 1) light(b.x, b.y, Math.max(W, H) * .3, '#ffb84d', .24 * a); }
+      line(b.main, up, 1, a); for (const m of b.arms) if (up > m.at) line(m.p, Math.min(1, (up - m.at) / (1 - m.at + .01) + .2), .5, a * .8);
+      if (up === 1) {
+        light(b.x, b.y, 70, '#fff4d4', .9 * a);
+        g.globalAlpha = a; g.strokeStyle = '#ffdf9a'; g.lineWidth = 2; const e = 1 - (1 - after) ** 3;
+        g.beginPath(); for (const [d, l] of b.sparks) { const r1 = l * e, r0 = r1 * .6; g.moveTo(b.x + Math.cos(d) * r0, b.y + Math.sin(d) * r0); g.lineTo(b.x + Math.cos(d) * r1, b.y + Math.sin(d) * r1); } g.stroke();
+      }
+    }
+    g.globalAlpha = 1; raf = bolts.length ? requestAnimationFrame(frame) : 0;
+  };
+  size(); addEventListener('resize', size);
+
+  const go = e => { if (e.target.closest?.('.snd')) return; thunder(); if (!calm.matches) strike(e.clientX, e.clientY); };
+  addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) go(e); });
+  addEventListener('click', e => { if (e.detail && e.pointerType && e.pointerType !== 'mouse') go(e); }); // taps, but not scrolling
+  btn.onclick = () => { on = !on; try { localStorage.setItem('jt-thunder', on ? 'on' : 'off'); } catch (e) {} show(); if (on) thunder(); else if (ac) { ac.close(); ac = null; claps = []; playing = 0; } };
+}
+</script>
 <script>
 { // live Icarus hours and the Twitch window, from the small status file my stream timer updates; the numbers in the page stay if it can't be read
   const REPO = 'jthunders24/stream-status', CHANNEL = 'jthunders24', STALE = 40 * 60000;
