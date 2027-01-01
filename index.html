@@ -236,7 +236,7 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6
 </style>
 <footer class="band"><div class="in">
 <div id="privacy"><h3>Privacy</h3>
-<p>This site has no accounts, forms, ads, cookies or visitor tracking of its own, and it doesn't ask for your information. If you turn the thunder sound off, your browser remembers that choice on your device. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service. The music card loads my current song from ListenBrainz and its cover from Spotify or the Cover Art Archive. The hours counter reads a small public file on GitHub. Those services may see your IP address when that happens.</p>
+<p>This site has no accounts, forms, ads or cookies of its own, and it doesn't ask for your information. I count visits with GoatCounter, which doesn't use cookies. It shows me totals, like which country visits come from, the type of device, the site that sent them and which links get clicked. It doesn't tell me who you are. If you turn the thunder sound off, your browser remembers that choice on your device. The company that hosts it may keep basic technical logs, such as IP addresses, to run and protect the service. The music card loads my current song from ListenBrainz and its cover from Spotify or the Cover Art Archive. The hours counter reads a small public file on GitHub. Those services may see your IP address when that happens.</p>
 <p>While I'm live, and only then, the page also loads Twitch's video player. Twitch may set its own cookies and collect data under its privacy policy.</p>
 <p>Links take you to Twitch, Discord, YouTube, Ko-fi and Amazon, which have their own privacy policies. Last updated December 31, 2026.</p></div>
 <div><h3>The fine print</h3>
@@ -453,4 +453,13 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6
   addEventListener('resize', update); update();
 }
 </script>
+<script>
+// counts clicks on links to other sites, as totals only
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href^="http"]'); if (!a || !window.goatcounter?.count) return;
+  const name = (a.querySelector('b') || a).textContent.trim();
+  goatcounter.count({path: 'click: ' + name, title: 'Clicked ' + name, event: true});
+});
+</script>
+<script data-goatcounter="https://jthunders24.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body></html>
