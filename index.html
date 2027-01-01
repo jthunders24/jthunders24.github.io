@@ -472,7 +472,7 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6
 // counts clicks on links to other sites, as totals only
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href^="http"]'); if (!a || !window.goatcounter?.count) return;
-  const name = (a.querySelector('b') || a).textContent.trim();
+  const name = a.id === 'song' ? 'Song card' : (a.querySelector('b') || a).textContent.trim();
   goatcounter.count({path: 'click: ' + name, title: 'Clicked ' + name, event: true});
 });
 </script>
