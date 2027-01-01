@@ -192,18 +192,21 @@ article time{color:var(--gold);font-weight:600}article h3{margin:6px 0 12px;font
 
 <style>
 .rows{margin-top:28px;border-top:2px solid var(--line)}
-.rows a{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:6px 28px;align-items:center;padding:20px 0;border-bottom:2px solid var(--line);color:var(--ink);text-decoration:none}
+.rows a{display:grid;grid-template-columns:52px minmax(0,200px) minmax(0,1fr) auto;gap:6px 28px;align-items:center;padding:20px 0;border-bottom:2px solid var(--line);color:var(--ink);text-decoration:none}
 .rows b{font:700 italic 27px/1.1 Chakra,sans-serif}.rows span{color:var(--soft)}.rows i{color:var(--gold);font-style:normal;font-weight:600}
+.ico{display:grid;place-items:center;width:52px;height:52px;padding:9px;border-radius:14px;background:#1d1433;border:1px solid var(--line);transition:box-shadow .25s,border-color .25s}
+.ico svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ico img{width:32px;height:32px;object-fit:contain}
+.rows a:hover .ico{border-color:#ffb84d;box-shadow:-4px 0 16px #ffb84d44,4px 0 16px #7b61ff66}
 .rows a:hover b{color:var(--gold)}.note{margin-top:20px;color:var(--soft)}
-@media(max-width:640px){.rows a{grid-template-columns:minmax(0,1fr) auto}.rows span{grid-column:1/-1;grid-row:2}}
+@media(max-width:640px){.rows a{grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px}.ico{grid-row:1/3;align-self:start}.rows span{grid-column:2/-1;grid-row:2}}
 </style>
 <section class="band" id="links"><div class="in"><h2>Find me here</h2>
 <div class="rows">
-<a href="https://www.twitch.tv/jthunders24" rel="noopener"><b>Twitch</b><span>Live streams. Follow so you know when I'm on.</span><i>Watch</i></a>
-<a href="https://discord.gg/cBYq9f2Js" rel="noopener"><b>Discord</b><span>Hang out when I'm not live, and get a heads-up when I am.</span><i>Join</i></a>
-<a href="https://www.youtube.com/@jthunders24" rel="noopener"><b>YouTube</b><span>The Icarus series and stream highlights.</span><i>Subscribe</i></a>
-<a href="https://ko-fi.com/jthunders24" rel="noopener"><b>Ko-fi</b><span>Tips go toward upgrading my setup. Never expected, always appreciated.</span><i>Support</i></a>
-<a href="https://www.amazon.com/shop/influencer-bd710cf4/list/2P5LJGF08P7QD?ref_=aipsflist&amp;tag=jobyolguin-20&amp;originMarketplaceId=ATVPDKIKX0DER" rel="sponsored noopener"><b>My picks</b><span>Favorite gear and finds on Amazon. (paid link)</span><i>Shop</i></a>
+<a href="https://www.twitch.tv/jthunders24" rel="noopener"><em class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4M12 8.5a2 2 0 1 0 0 4a2 2 0 0 0 0-4"/></svg></em><b>Twitch</b><span>Live streams. Follow so you know when I'm on.</span><i>Watch</i></a>
+<a href="https://discord.gg/cBYq9f2Js" rel="noopener"><em class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6.3M18 14.5c2.3.8 3.5 2.8 3.5 5.5"/></svg></em><b>Discord</b><span>Hang out when I'm not live, and get a heads-up when I am.</span><i>Join</i></a>
+<a href="https://www.youtube.com/@jthunders24" rel="noopener"><em class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM4 9l1-4.5l15 1.5M9 5l2 4M14 5.5l2 3.5"/></svg></em><b>YouTube</b><span>The Icarus series and stream highlights.</span><i>Subscribe</i></a>
+<a href="https://ko-fi.com/jthunders24" rel="noopener"><em class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16v8H4zM3 8h18v4H3zM12 8v12M12 8C9 8 7.5 6.5 8 5s3.5-1 4 3c.5-4 3.5-4.5 4-3s-1 3-4 3"/></svg></em><b>Ko-fi</b><span>Tips go toward upgrading my setup. Never expected, always appreciated.</span><i>Support</i></a>
+<a href="https://www.amazon.com/shop/influencer-bd710cf4/list/2P5LJGF08P7QD?ref_=aipsflist&amp;tag=jobyolguin-20&amp;originMarketplaceId=ATVPDKIKX0DER" rel="sponsored noopener"><em class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg></em><b>My picks</b><span>Favorite gear and finds on Amazon. (paid link)</span><i>Shop</i></a>
 </div>
 <p class="note">As an Amazon Associate I earn from qualifying purchases.</p>
 </div></section>
